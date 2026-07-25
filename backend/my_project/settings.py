@@ -170,11 +170,10 @@ STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = '/images/' # to load media files on admin page as well (changes in url.py file also, project level)
 
-STATICFILES_DIRS = [BASE_DIR / 'static',] # new
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'staticfiles'),] # new
 
 # user uploaded media or image gets uploaded at this media root (which is static/images folder)
-MEDIA_ROOT = BASE_DIR / 'static' / 'images'
-MEDIA_URL = '/images/'
+MEDIA_ROOT = 'static/images' # new 
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field
