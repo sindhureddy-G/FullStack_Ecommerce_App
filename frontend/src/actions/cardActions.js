@@ -22,6 +22,7 @@ import {
 } from '../constants/index'
 
 import axios from 'axios'
+const API_URL = "https://fullstack-ecommerce-app-738t.onrender.com";
 
 // create card
 export const createCard = (cardData) => async (dispatch, getState) => {
@@ -46,7 +47,7 @@ export const createCard = (cardData) => async (dispatch, getState) => {
 
         // api call
         const { data } = await axios.post(
-            "/payments/create-card/",
+            `${API_URL}/payments/create-card/`,
             {
                 'email': cardData.email,
                 'number': cardData.cardNumber,
@@ -94,7 +95,7 @@ export const chargeCustomer = (cardData) => async (dispatch, getState) => {
 
         // api call
         const { data } = await axios.post(
-            "/payments/charge-customer/",
+            `${API_URL}/payments/charge-customer/`,
             cardData,
             config
         )
@@ -171,7 +172,7 @@ export const updateStripeCard = (cardData) => async (dispatch, getState) => {
 
         // api call
         const { data } = await axios.post(
-            "/payments/update-card/",
+            `${API_URL}/payments/update-card/`,
             cardData,
             config
         )
@@ -212,7 +213,7 @@ export const deleteSavedCard = (card_number) => async (dispatch, getState) => {
 
         // api call
         const { data } = await axios.post(
-            '/payments/delete-card/',
+            `${API_URL}/payments/delete-card/`,
             { "card_number": card_number },
             config
         )

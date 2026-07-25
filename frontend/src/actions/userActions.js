@@ -53,6 +53,7 @@ import {
 } from '../constants/index'
 
 import axios from 'axios'
+const API_URL = "https://fullstack-ecommerce-app-738t.onrender.com";
 
 // Login
 export const login = (username, password) => async (dispatch) => {
@@ -68,7 +69,7 @@ export const login = (username, password) => async (dispatch) => {
         }
 
         const { data } = await axios.post(
-            '/account/login/',
+            `${API_URL}/account/login/`,
             { 'username': username, 'password': password },
             config
         )
@@ -111,7 +112,7 @@ export const register = (username, email, password) => async (dispatch) => {
             }
         }
 
-        const { data } = await axios.post(`/account/register/`,
+        const { data } = await axios.post(`${API_URL}/account/register/`,
             { 'username': username, 'email': email, 'password': password },
             config
         )
@@ -156,7 +157,7 @@ export const checkTokenValidation = () => async (dispatch, getState) => {
         }
 
         // call api
-        const { data } = await axios.get("/payments/check-token/", config)
+        const { data } = await axios.get(`${API_URL}/payments/check-token/`, config)
 
         dispatch({
             type: CHECK_TOKEN_VALID_SUCCESS,
@@ -194,7 +195,7 @@ export const userDetails = (id) => async (dispatch, getState) => {
         }
 
         // call api
-        const { data } = await axios.get(`/account/user/${id}`, config)
+        const { data } = await axios.get(`${API_URL}/account/user/${id}`, config)
 
         dispatch({
             type: USER_DETAILS_SUCCESS,
@@ -231,7 +232,7 @@ export const userUpdateDetails = (userData) => async (dispatch, getState) => {
 
         // call api
         const { data } = await axios.put(
-            `/account/user_update/${userInfo.id}/`,
+            `${API_URL}/account/user_update/${userInfo.id}/`,
             {
                 "username": userData.username,
                 "email": userData.email,
@@ -276,7 +277,7 @@ export const userAccountDelete = (userData) => async (dispatch, getState) => {
 
         // call api
         const { data } = await axios.post(
-            `/account/user_delete/${userData.id}/`,
+            `${API_URL}/account/user_delete/${userData.id}/`,
             {
                 "password": userData.password
             },
@@ -317,7 +318,7 @@ export const getAllAddress = () => async (dispatch, getState) => {
 
         // call api
         const { data } = await axios.get(
-            "/account/all-address-details/",
+            `${API_URL}/account/all-address-details/`,
             config
         )
 
@@ -355,7 +356,7 @@ export const getSingleAddress = (id) => async (dispatch, getState) => {
 
         // call api
         const { data } = await axios.get(
-            `/account/address-details/${id}/`,
+            `${API_URL}/account/address-details/${id}/`,
             config
         )
 
@@ -394,7 +395,7 @@ export const createUserAddress = (addressData) => async (dispatch, getState) => 
 
         // call api
         const { data } = await axios.post(
-            "/account/create-address/",
+            `${API_URL}/account/create-address/`,
             addressData,
             config
         )
@@ -433,7 +434,7 @@ export const updateUserAddress = (id, addressData) => async (dispatch, getState)
 
         // call api
         const { data } = await axios.put(
-            `/account/update-address/${id}/`,
+            `${API_URL}/account/update-address/${id}/`,
             addressData,
             config
         )
@@ -472,7 +473,7 @@ export const deleteUserAddress = (id) => async (dispatch, getState) => {
 
         // call api
         const { data } = await axios.delete(
-            `/account/delete-address/${id}/`,
+            `${API_URL}/account/delete-address/${id}/`,
             config
         )
 
@@ -509,7 +510,7 @@ export const getAllOrders = () => async (dispatch, getState) => {
 
         // call api
         const { data } = await axios.get(
-            `/account/all-orders-list/`,
+            `${API_URL}/account/all-orders-list/`,
             config
         )
 
